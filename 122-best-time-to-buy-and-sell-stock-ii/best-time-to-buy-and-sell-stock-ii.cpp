@@ -1,10 +1,17 @@
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-     int profit=0;
-     for(int i=1;i<prices.size();i++){
-        profit+=max(0, prices[i]-prices[i-1]);
-     }  
-     return profit; 
+    int cash = 0;
+        int hold = -prices[0];
+
+        for (int i = 1; i < prices.size(); i++) {
+            int prevCash = cash;
+            int prevHold = hold;
+
+            cash = max(prevCash, prevHold + prices[i]);
+            hold = max(prevHold, prevCash - prices[i]);
+        }
+
+        return cash;
     }
 };
