@@ -1,21 +1,18 @@
 class Solution {
 public:
-
     vector<int> twoSum(vector<int>& nums, int target) {
-//  vector<pair<int,int>> arr;
-  unordered_map<int, int> mp;
+        unordered_map<int, int> mp; // number -> index
 
-        for (int i = 0; i < nums.size(); i++) {
+for (int i = 0; i < nums.size(); i++) {
+    int x = nums[i];
+    int needed = target - x;
 
-            int complement = target - nums[i];
-
-            if (mp.find(complement) != mp.end()) {
-                return {mp[complement], i};
-            }
-
-            mp[nums[i]] = i;
-        }
-
-        return {};
+        if (mp.find(needed) == mp.end()) {
+    mp[nums[i]] = i;
+} else {
+    return {mp[needed], i};
+}
+}
+return {};
     }
 };
