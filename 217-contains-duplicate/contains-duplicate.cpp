@@ -1,29 +1,16 @@
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
-// unordered_set<int> mp;
-
-// for (int x : nums) {
-  
-
-//     mp.insert(x);    // pehli baar mila
-// }
-
-// return false;        // koi duplicate nahi mila
-
-
-unordered_map<int, int> mp;
+unordered_set<int> mp;
 
 for (int x : nums) {
-    mp[x]++;
-}
-
-for (auto &it : mp) {
-    if (it.second > 1) {
-        return true;
+    if (mp.find(x) != mp.end()) {
+        return true;  // pehle se present
     }
+
+    mp.insert(x);    // pehli baar mila
 }
 
-return false;
+return false;        // koi duplicate nahi mila
     }
 };
