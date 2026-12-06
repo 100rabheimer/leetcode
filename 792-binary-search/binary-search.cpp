@@ -1,17 +1,22 @@
 class Solution {
 public:
 
-int solve(vector<int>& nums, int low, int high, int target){
-    if(low>high)
-    return -1;
-    int mid=low+(high-low)/2;
-    if(nums[mid]==target)
-    return mid;
-    if(nums[mid]<target)
-    return solve(nums,mid+1,high,target);
-    return solve(nums,low,mid-1,target);
-}
-    int search(vector<int>& nums, int target) {
-        return solve(nums,0,nums.size()-1,target);
+    int search(vector<int>& arr, int target) {
+      int ans=-1;
+      int high=arr.size()-1;
+      int low=0;
+      while(low<=high){
+        int mid=low+(high-low)/2;
+        if(arr[mid]==target){
+            // ans=mid;
+            return mid;
+            // high=mid-1;
+        }else if(arr[mid]<target){
+            low=mid+1;
+        }else{
+            high=mid-1;
+        }
+      }
+      return ans;
     }
 };
