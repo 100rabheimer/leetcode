@@ -1,28 +1,38 @@
 class Solution {
 public:
-int calculatedays(vector<int>&weights, int capacity){
-    int days=1;
+bool isPossible(vector<int>& weights, int days, int mid){
+    int dayused=1;
     int currentload=0;
-    for(int weight: weights){
-        if(currentload + weight  > capacity){
-            days++;
-            currentload = weight;
+    for(int i=0;i<weights.size();i++){
+        if(currentload+weights[i]>mid){
+            dayused++;
+            currentload=weights[i];
         }else{
-            currentload += weight;
-        }  }
-    return days;}
+            currentload+=weights[i];
+        }
+    }
+    return dayused<=days;
+}
     int shipWithinDays(vector<int>& weights, int days) {
-      int low=*max_element(weights.begin(),weights.end());
-      int high=accumulate(weights.begin(),weights.end(), 0);
-      int ans=high;
-      while(low<=high){
-        int mid=low+(high-low)/2;
-        int requireddays=calculatedays(weights,mid);
-        if(requireddays<=days){
-            ans=mid;
-            high=mid-1;
-        }else{
-            low=mid+1;
-        }}
-      return ans;  }
+      int totalsum = 0;
+
+for (int i = 0; i < weights.size(); i++) {
+    totalsum += weights[i];
+}
+
+int high = totalsum;
+int low = *max_element(weights.begin(), weights.end());
+int ans=-1;
+while(low<=high){
+    int mid=low+(high-low)/2;
+    if(isPossible(weights, days, mid)){
+        ans=mid;
+        high=mid-1;
+    }else{
+        low=mid+1;
+    }
+    }
+    return ans;
+
+    }
 };
