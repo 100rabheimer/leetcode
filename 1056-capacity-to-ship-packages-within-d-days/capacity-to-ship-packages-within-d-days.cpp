@@ -14,7 +14,7 @@ bool isPossible(vector<int>& weights, int days, int mid){
     if (dayused > days) {
     return false;
 }
-    return dayused<=days;
+    return true;
 }
     int shipWithinDays(vector<int>& weights, int days) {
       int totalsum = 0;
