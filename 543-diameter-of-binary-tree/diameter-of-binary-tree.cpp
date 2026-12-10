@@ -19,8 +19,8 @@ int height(TreeNode* root){
     int left=height(root->left);
     int right=height(root->right);
     diameter=max(left+right,diameter);
-    int height=max(left,right)+1;
-    return height;
+  return max(left,right)+1;
+    
 }
     int diameterOfBinaryTree(TreeNode* root) {
       height(root);
