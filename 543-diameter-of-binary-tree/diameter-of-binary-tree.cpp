@@ -11,20 +11,19 @@
  */
 class Solution {
 public:
-
-    int ans = 0;
-int height(TreeNode* root)
-    {
-  if(root==NULL)
-  return 0;
-  int lheight=height(root->left);
-  int rheight=height(root->right);
-  ans=max(ans, lheight+rheight);
-  return 1 + max(lheight, rheight);; 
-   }
+int diameter=0;
+int height(TreeNode* root){
+    if(root==NULL){
+        return 0;
+    }
+    int left=height(root->left);
+    int right=height(root->right);
+    diameter=max(left+right,diameter);
+    int height=max(left,right)+1;
+    return height;
+}
     int diameterOfBinaryTree(TreeNode* root) {
-        height(root);   // ans update ho jayega
-
-    return ans;
+      height(root);
+      return diameter;  
     }
 };
